@@ -1,6 +1,6 @@
 # A Learned Prior Policy for Inverse Reinforcement Learning of Animal Behavior
 
-Project page: https://zixun1208.github.io/learned-prior-policy/
+Project page: https://zixun1208.github.io/learned-prior-policy-page/
 
 A single static page (plain HTML, CSS and JS; no build step, no framework, no remote requests). It introduces the
 learned prior policy for IRL models and hosts one interactive demo: held-out mice replayed in the 127-node
