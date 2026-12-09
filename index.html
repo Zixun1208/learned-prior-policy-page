@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Learned Prior Policy for Inverse Reinforcement Learning of Animal Behavior</title>
+<meta name="description" content="Inverse reinforcement learning models with a learned prior policy predict animal behaviour better. Interactive replay of held-out mice in a 127-node labyrinth.">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#ride">Skip to the demo</a>
+
+<main>
+  <section class="hero wrap" aria-labelledby="h-hero">
+    <h1 id="h-hero">A Learned Prior Policy for Inverse Reinforcement Learning of Animal Behavior</h1>
+    <p class="lede">IRL models describe an animal by its rewards, but not its habits of movement. We add a learned prior policy for those habits, and every model we tried predicts held-out behaviour better.</p>
+  </section>
+
+  <section class="idea wrap" aria-labelledby="h-idea">
+    <h2 id="h-idea">Idea</h2>
+    <div class="idea-grid">
+      <div class="prose">
+        <p>At a junction, a mouse that just turned one way takes the other side <span class="num" id="j-other">&ndash;</span>% of the time, the same side <span class="num" id="j-same">&ndash;</span>%, and turns back <span class="num" id="j-back">&ndash;</span>%. A uniform prior policy has no such preference, so the model has to explain it with rewards or extra modes.</p>
+      </div>
+      <div class="junction-pair">
+        <figure class="junction-fig">
+          <svg id="junction-uniform" viewBox="0 0 360 300" role="img" aria-labelledby="junction-uniform-desc">
+            <desc id="junction-uniform-desc">A T-junction seen from above. A mouse arrives from the stem after a turn. Three equal arrows: other side, same side and back, with no preference.</desc>
+          </svg>
+          <figcaption class="fig-cap">a uniform prior policy</figcaption>
+        </figure>
+        <figure class="junction-fig">
+          <svg id="junction-mice" viewBox="0 0 360 300" role="img" aria-labelledby="junction-mice-desc">
+            <desc id="junction-mice-desc">The same T-junction. Arrow widths follow what the mice do: other side, same side and back.</desc>
+          </svg>
+          <figcaption class="fig-cap">what the mice do</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <p class="formula" aria-label="policy of a is proportional to pi zero of a times exp of value of a">policy(a) &prop; &pi;<sub>0</sub>(a) &middot; exp(value(a))</p>
+    <div class="defs">
+      <p><strong>Allocentric prior:</strong> what did I do the last times I came through this place?</p>
+      <p><strong>Egocentric prior:</strong> when I made these same moves before, where did I go next?</p>
+    </div>
+    <p class="prose">Both carry no value and add to the logits of any softmax policy.</p>
+
+    <div class="learned">
+    <div class="alloc">
+      <h3>What the allocentric prior learned</h3>
+      <p class="prose alloc-ex">Example: a junction the mouse keeps entering from the same corridor.</p>
+      <svg id="junction-alloc" class="alloc-svg" viewBox="0 0 360 300" role="img" aria-label="">
+        <desc>A T-junction seen from above. A mouse arrives from the stem. Three arrows show the allocentric prior's preference for left, right and back.</desc>
+      </svg>
+      <p class="sr-only" id="alloc-live" aria-live="polite"></p>
+      <div class="alloc-hist">
+        <span class="alloc-hist-label">Earlier visits:</span>
+        <span id="alloc-chips" class="alloc-chips"></span>
+      </div>
+      <div class="alloc-ctrl" role="group" aria-labelledby="alloc-add-label">
+        <span class="seg-label" id="alloc-add-label">Add a visit:</span>
+        <button type="button" class="btn-small" id="alloc-add-left" data-alloc-move="left">left</button>
+        <button type="button" class="btn-small" id="alloc-add-right" data-alloc-move="right">right</button>
+        <button type="button" class="btn-small" id="alloc-add-back" data-alloc-move="back">back</button>
+        <button type="button" class="btn-small btn-reset" id="alloc-reset">Reset</button>
+      </div>
+      <p class="fig-cap" id="alloc-cap">&nbsp;</p>
+    </div>
+    <div class="ego">
+      <h3>What the egocentric prior learned</h3>
+      <div class="seg" role="group" aria-labelledby="ego-label">
+        <span class="seg-label" id="ego-label">The last move was:</span>
+        <button type="button" class="seg-btn" id="ego-back" data-move="back" aria-pressed="false">back</button>
+        <button type="button" class="seg-btn" id="ego-left" data-move="left" aria-pressed="true">left</button>
+        <button type="button" class="seg-btn" id="ego-right" data-move="right" aria-pressed="false">right</button>
+        <button type="button" class="seg-btn" id="ego-straight" data-move="straight" aria-pressed="false">straight</button>
+      </div>
+      <div id="ego-bars" class="ego-bars" aria-live="polite"></div>
+      <p class="fig-cap">Fitted weights of LGIRL+&pi;0, by the last move.</p>
+    </div>
+    </div>
+
+  </section>
+
+  <section class="lgirl wrap" aria-labelledby="h-lgirl">
+    <h2 id="h-lgirl">LGIRL</h2>
+    <p class="prose">LGIRL (latent-goal IRL) is our own model: the animal picks a goal, moves toward it, and picks again.</p>
+    <figure class="lgirl-fig">
+      <div class="lgirl-panels">
+        <figure class="lgirl-panel">
+          <svg id="lgirl-1" viewBox="0 0 220 170" role="img" aria-labelledby="lgirl-1-cap"></svg>
+          <figcaption class="fig-cap" id="lgirl-1-cap">Places have a value.</figcaption>
+        </figure>
+        <figure class="lgirl-panel">
+          <svg id="lgirl-2" viewBox="0 0 220 170" role="img" aria-labelledby="lgirl-2-cap"></svg>
+          <figcaption class="fig-cap" id="lgirl-2-cap">Pick a goal: valuable and near.</figcaption>
+        </figure>
+        <figure class="lgirl-panel">
+          <svg id="lgirl-3" viewBox="0 0 220 170" role="img" aria-labelledby="lgirl-3-cap"></svg>
+          <figcaption class="fig-cap" id="lgirl-3-cap">Go there. The value drops, then recovers.</figcaption>
+        </figure>
+      </div>
+      <figcaption class="fig-cap">Illustration, not a fit.</figcaption>
+    </figure>
+    <p class="prose">A second, differently built test of the same priors. With them it predicts the mice&rsquo;s moves as well as SWIRL+&pi;0, with 6,068 parameters against 9,296.</p>
+  </section>
+
+  <section class="ride wrap" id="ride" aria-labelledby="h-ride">
+    <h2 id="h-ride">Mice in the labyrinth</h2>
+    <p class="prose">A held-out mouse in a 127-node labyrinth (Rosenberg et al., 2021). Arrows show where each model expects it to go next: outlined without the priors, filled with them.</p>
+
+    <div class="ride-grid">
+      <div class="maze-col">
+        <div class="maze-wrap">
+          <canvas id="maze" aria-label="Maze replay: the mouse and both models' predicted next moves" role="img"></canvas>
+        </div>
+        <p class="legend" id="maze-legend">
+          <span class="key key-mouse" aria-hidden="true"></span> mouse and its recent path
+          <span class="key key-model hollow" aria-hidden="true"></span> <span id="legend-without">SWIRL</span>
+          <span class="key key-model" aria-hidden="true"></span> <span id="legend-with">SWIRL+&pi;0</span>
+          <span class="key key-taken" aria-hidden="true"></span> the move it made
+        </p>
+      </div>
+
+      <div class="ctrl-col">
+        <div class="ctrl-block">
+          <div class="seg" role="group" aria-labelledby="pair-label">
+            <span class="seg-label" id="pair-label">Model pair</span>
+            <button type="button" class="seg-btn" id="pair-swirl" data-pair="0" aria-pressed="true">SWIRL</button>
+            <button type="button" class="seg-btn" id="pair-lgirl" data-pair="1" aria-pressed="false">LGIRL</button>
+          </div>
+        </div>
+
+        <div class="ctrl-block">
+          <h3 class="ctrl-h">Predicted next move at this step</h3>
+          <p class="mini-legend"><span class="key key-model hollow" aria-hidden="true"></span> <span id="exp-name-without">SWIRL</span> <span class="key key-model" aria-hidden="true"></span> <span id="exp-name-with">SWIRL+&pi;0</span></p>
+          <div id="expect" class="expect"></div>
+        </div>
+
+        <div class="ctrl-block">
+          <h3 class="ctrl-h">Running difference, with the priors minus without (nats)</h3>
+          <canvas id="score" class="score" aria-label="Cumulative difference in log-probability, with the priors minus without, along the trajectory" role="img"></canvas>
+          <div class="jump-row">
+            <button type="button" id="jump-best" class="btn-jump">Jump to where the priors help most</button>
+            <button type="button" id="jump-worst" class="btn-jump">Jump to where they hurt most</button>
+          </div>
+          <p class="score-line" id="score-line">&nbsp;</p>
+        </div>
+
+        <div class="ctrl-block transport">
+          <div class="transport-row">
+            <button type="button" id="play" class="btn-play" aria-pressed="false">Play</button>
+            <div class="seg seg-small" role="group" aria-labelledby="speed-label">
+              <span class="seg-label" id="speed-label">Speed</span>
+              <button type="button" class="seg-btn" id="speed-1" data-speed="1" aria-pressed="false">1&times;</button>
+              <button type="button" class="seg-btn" id="speed-4" data-speed="4" aria-pressed="true">4&times;</button>
+              <button type="button" class="seg-btn" id="speed-16" data-speed="16" aria-pressed="false">16&times;</button>
+            </div>
+          </div>
+          <label for="scrub" class="sr-only">Step</label>
+          <input type="range" id="scrub" min="0" max="499" step="1" value="0">
+          <p class="readout num"><span id="readout">step 0 / 499</span> <span class="step-diff" id="step-diff">this step: not scored</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pick">
+      <h3 class="ctrl-h">Pick a mouse</h3>
+      <div id="strip" class="strip"></div>
+      <p class="fig-cap" id="strip-cap">&nbsp;</p>
+    </div>
+
+    <p class="prose fivefold" id="fivefold">&nbsp;</p>
+  </section>
+
+  <section class="bench wrap" aria-labelledby="h-bench">
+    <h2 id="h-bench">Priors on other data sets</h2>
+    <p class="prose">The same priors in three published models (SWIRL, DIRL, HIQL) and in LGIRL. Every model predicts better, and models on the same data set end closer together.</p>
+    <p class="bp-key"><span class="key-ring" aria-hidden="true"></span> without the priors <span class="key-dot" aria-hidden="true"></span> with the priors <span class="bp-better">better &rarr;</span></p>
+    <div id="bench-panels" class="bench-panels"></div>
+    <p class="fig-cap">Held-out score per action (per trial for the bandit). Each panel has its own scale. The hex maze and the bandit use our own protocol.</p>
+  </section>
+
+  <section class="fine wrap" aria-labelledby="h-fine">
+    <h2 id="h-fine">Notes</h2>
+    <p class="prose">Real data: prediction only; a better prediction is not evidence of a better reward map. The replay is the first of five folds. Labyrinth data: Rosenberg et al. (2021), as shipped with SWIRL (Ke et al., 2025).</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p id="generated">&nbsp;</p>
+</footer>
+
+<script src="data/lab.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
