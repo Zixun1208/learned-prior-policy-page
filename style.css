@@ -292,10 +292,13 @@ input[type="range"] { width: 100%; accent-color: var(--mouse); margin: 4px 0; mi
 .bp-lab.wo { color: var(--ink2); }
 .bp-lab.wi { color: var(--ink); }
 
-/* ---------- fine print, footer */
-.fine h2 { font-size: 1.2rem; color: var(--ink2); }
-.fine .prose { color: var(--ink2); font-size: 0.9rem; }
-.foot { padding-top: 40px; padding-bottom: 40px; color: var(--ink2); font-size: 0.8rem; font-family: var(--f-mono); }
+/* ---------- references */
+.refs { padding-bottom: 80px; }
+.refs h2 { font-size: 1.2rem; color: var(--ink2); }
+.ref-list { list-style: none; margin: 0; padding: 0; max-width: var(--measure); color: var(--ink2); font-size: 0.9rem; line-height: 1.5; }
+.ref-list li { padding-left: 1.5em; text-indent: -1.5em; margin-top: 0.6em; overflow-wrap: anywhere; }
+.ref-list a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.ref-list a:hover { text-decoration-color: var(--with); }
 
 /* ---------- responsive */
 @media (max-width: 1080px) {

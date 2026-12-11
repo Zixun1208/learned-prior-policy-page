@@ -918,7 +918,6 @@
         ". Modes: SWIRL " + kFromSlash(sw.K_without) + " → " + kFromSlash(sw.K_with) + ", LGIRL " +
         kFromSlash(pl.K_without) + " → " + kFromSlash(pl.K_with) + ".";
     }
-    $("generated").textContent = "Generated from saved fits on " + LAB.meta.generated + ".";
   }
 
   // Results on the other data sets: one panel per data set, one scale shared by the rows of a panel,

@@ -178,21 +178,25 @@
 
   <section class="bench wrap" aria-labelledby="h-bench">
     <h2 id="h-bench">Priors on other data sets</h2>
-    <p class="prose">The same priors in three published models (SWIRL, DIRL, HIQL) and in LGIRL. Every model predicts better, and models on the same data set end closer together.</p>
+    <p class="prose">The same priors in three published models, SWIRL (Ke et al., 2025), DIRL (Ashwood et al., 2022) and HIQL (Zhu et al., 2024), and in LGIRL. Every model predicts better, and models on the same data set end closer together.</p>
     <p class="bp-key"><span class="key-ring" aria-hidden="true"></span> without the priors <span class="key-dot" aria-hidden="true"></span> with the priors <span class="bp-better">better &rarr;</span></p>
     <div id="bench-panels" class="bench-panels"></div>
-    <p class="fig-cap">Held-out score per action (per trial for the bandit). Each panel has its own scale. The hex maze and the bandit use our own protocol.</p>
+    <p class="fig-cap">Held-out score per action (per trial for the bandit). Each panel has its own scale. The hex maze and the bandit use our own protocol. Data: labyrinth, Rosenberg et al. (2021); spontaneous behaviour, Markowitz et al. (2023); hex maze, Krausz et al. (2023); bandit, Beron et al. (2022).</p>
   </section>
 
-  <section class="fine wrap" aria-labelledby="h-fine">
-    <h2 id="h-fine">Notes</h2>
-    <p class="prose">Real data: prediction only; a better prediction is not evidence of a better reward map. The replay is the first of five folds. Labyrinth data: Rosenberg et al. (2021), as shipped with SWIRL (Ke et al., 2025).</p>
+  <section class="refs wrap" aria-labelledby="h-refs">
+    <h2 id="h-refs">References</h2>
+    <ol class="ref-list">
+      <li>Ashwood, Z. C., Jha, A., and Pillow, J. W. (2022). Dynamic inverse reinforcement learning for characterizing animal behavior. <i>Advances in Neural Information Processing Systems</i>, 35.</li>
+      <li>Beron, C. C., Neufeld, S. Q., Linderman, S. W., and Sabatini, B. L. (2022). Mice exhibit stochastic and efficient action switching during probabilistic decision making. <i>Proceedings of the National Academy of Sciences</i>, 119(15), e2113961119. <a href="https://doi.org/10.1073/pnas.2113961119">doi:10.1073/pnas.2113961119</a></li>
+      <li>Ke, J., Wu, F., Wang, J., Markowitz, J. E., and Wu, A. (2025). Inverse reinforcement learning with switching rewards and history dependency for characterizing animal behaviors. <i>Proceedings of the 42nd International Conference on Machine Learning</i>, PMLR 267, 29608&ndash;29625. <a href="https://arxiv.org/abs/2501.12633">arXiv:2501.12633</a></li>
+      <li>Krausz, T. A., Comrie, A. E., Kahn, A. E., Frank, L. M., Daw, N. D., and Berke, J. D. (2023). Dual credit assignment processes underlie dopamine signals in a complex spatial environment. <i>Neuron</i>, 111(21), 3465&ndash;3478. <a href="https://doi.org/10.1016/j.neuron.2023.07.017">doi:10.1016/j.neuron.2023.07.017</a></li>
+      <li>Markowitz, J. E., Gillis, W. F., Jay, M., et al. (2023). Spontaneous behaviour is structured by reinforcement without explicit reward. <i>Nature</i>, 614(7946), 108&ndash;117. <a href="https://doi.org/10.1038/s41586-022-05611-2">doi:10.1038/s41586-022-05611-2</a></li>
+      <li>Rosenberg, M., Zhang, T., Perona, P., and Meister, M. (2021). Mice in a labyrinth show rapid learning, sudden insight, and efficient exploration. <i>eLife</i>, 10, e66175. <a href="https://doi.org/10.7554/eLife.66175">doi:10.7554/eLife.66175</a></li>
+      <li>Zhu, H., De La Crompe, B., Kalweit, G., Schneider, A., Kalweit, M., Diester, I., and Boedecker, J. (2024). Multi-intention inverse Q-learning for interpretable behavior representation. <i>Transactions on Machine Learning Research</i>. <a href="https://openreview.net/forum?id=hrKHkmLUFk">openreview.net/forum?id=hrKHkmLUFk</a></li>
+    </ol>
   </section>
 </main>
-
-<footer class="wrap foot">
-  <p id="generated">&nbsp;</p>
-</footer>
 
 <script src="data/lab.js"></script>
 <script src="app.js"></script>
