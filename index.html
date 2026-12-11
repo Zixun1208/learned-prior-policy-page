@@ -20,7 +20,7 @@
   </section>
 
   <section class="idea wrap" aria-labelledby="h-idea">
-    <h2 id="h-idea">Idea</h2>
+    <h2 id="h-idea">Learned prior policy</h2>
     <div class="idea-grid">
       <div class="prose">
         <p>At a junction, a mouse that just turned one way takes the other side <span class="num" id="j-other">&ndash;</span>% of the time, the same side <span class="num" id="j-same">&ndash;</span>%, and turns back <span class="num" id="j-back">&ndash;</span>%. A uniform prior policy has no such preference, so the model has to explain it with rewards or extra modes.</p>
@@ -43,14 +43,14 @@
 
     <p class="formula" aria-label="policy of a is proportional to pi zero of a times exp of value of a">policy(a) &prop; &pi;<sub>0</sub>(a) &middot; exp(value(a))</p>
     <div class="defs">
-      <p><strong>Allocentric prior:</strong> what did I do the last times I came through this place?</p>
-      <p><strong>Egocentric prior:</strong> when I made these same moves before, where did I go next?</p>
+      <p><strong>Allocentric action prior:</strong> what did I do the last times I came through this place?</p>
+      <p><strong>Egocentric action prior:</strong> when I made these same moves before, where did I go next?</p>
     </div>
     <p class="prose">Both carry no value and add to the logits of any softmax policy.</p>
 
     <div class="learned">
     <div class="alloc">
-      <h3>What the allocentric prior learned</h3>
+      <h3>What the allocentric action prior learned</h3>
       <p class="prose alloc-ex">Example: a junction the mouse keeps entering from the same corridor.</p>
       <svg id="junction-alloc" class="alloc-svg" viewBox="0 0 360 300" role="img" aria-label="">
         <desc>A T-junction seen from above. A mouse arrives from the stem. Three arrows show the allocentric prior's preference for left, right and back.</desc>
@@ -70,7 +70,7 @@
       <p class="fig-cap" id="alloc-cap">&nbsp;</p>
     </div>
     <div class="ego">
-      <h3>What the egocentric prior learned</h3>
+      <h3>What the egocentric action prior learned</h3>
       <div class="seg" role="group" aria-labelledby="ego-label">
         <span class="seg-label" id="ego-label">The last move was:</span>
         <button type="button" class="seg-btn" id="ego-back" data-move="back" aria-pressed="false">back</button>
@@ -86,8 +86,8 @@
   </section>
 
   <section class="lgirl wrap" aria-labelledby="h-lgirl">
-    <h2 id="h-lgirl">LGIRL</h2>
-    <p class="prose">LGIRL (latent-goal IRL) is our own model: the animal picks a goal, moves toward it, and picks again.</p>
+    <h2 id="h-lgirl">Latent-goal IRL (LGIRL)</h2>
+    <p class="prose">LGIRL is our own model: the animal picks a goal, moves toward it, and picks again.</p>
     <figure class="lgirl-fig">
       <div class="lgirl-panels">
         <figure class="lgirl-panel">
@@ -177,7 +177,7 @@
   </section>
 
   <section class="bench wrap" aria-labelledby="h-bench">
-    <h2 id="h-bench">Priors on other data sets</h2>
+    <h2 id="h-bench">The action priors on other data sets</h2>
     <p class="prose">The same priors in three published models, SWIRL (Ke et al., 2025), DIRL (Ashwood et al., 2022) and HIQL (Zhu et al., 2024), and in LGIRL. Every model predicts better, and models on the same data set end closer together.</p>
     <p class="bp-key"><span class="key-ring" aria-hidden="true"></span> without the priors <span class="key-dot" aria-hidden="true"></span> with the priors <span class="bp-better">better &rarr;</span></p>
     <div id="bench-panels" class="bench-panels"></div>
