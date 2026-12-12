@@ -222,7 +222,8 @@ section { padding-top: clamp(48px, 8vw, 96px); }
 
 .score { display: block; width: 100%; height: 130px; cursor: pointer; touch-action: none; }
 .score-line { font-size: 0.9rem; margin-top: 6px; }
-.jump-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.jump-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.jump-row .seg-label { margin-right: 0; }
 .btn-jump {
   font: inherit; font-size: 0.82rem; line-height: 1.3; color: var(--ink); background: transparent; text-align: left;
   border: 1px solid var(--line); border-radius: 4px; padding: 5px 10px; min-height: 32px; cursor: pointer;

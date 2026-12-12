@@ -205,7 +205,7 @@
       if (d > dBest) { dBest = d; best = t; }
       if (d < dWorst) { dWorst = d; worst = t; }
     }
-    c.best = best; c.worst = worst; // steps (1..NS-1) where the priors help most / hurt most
+    c.best = best; c.worst = worst; // steps (1..NS-1) with the largest gain / largest loss from the priors
     cumCache[key] = c;
     return c;
   }
@@ -490,7 +490,7 @@
     ctx.fillStyle = C.ink2; ctx.textBaseline = "alphabetic";
     ctx.textAlign = "left"; ctx.fillText("step 1", g.L, SC.h - 5);
     ctx.textAlign = "right"; ctx.fillText(String(NS - 1), g.L + g.W, SC.h - 5);
-    // ticks at the bottom axis: the steps where the priors help most (teal) and hurt most (loss)
+    // ticks at the bottom axis: the steps with the largest gain (teal) and the largest loss (loss)
     [[c.best, C.with], [c.worst, C.loss]].forEach(function (m) {
       var bx = Math.round(g.x(m[0])) + 0.5;
       ctx.strokeStyle = m[1]; ctx.lineWidth = 2;

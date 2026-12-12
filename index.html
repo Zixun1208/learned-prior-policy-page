@@ -147,9 +147,10 @@
         <div class="ctrl-block">
           <h3 class="ctrl-h">Running difference, with the priors minus without (nats)</h3>
           <canvas id="score" class="score" aria-label="Cumulative difference in log-probability, with the priors minus without, along the trajectory" role="img"></canvas>
-          <div class="jump-row">
-            <button type="button" id="jump-best" class="btn-jump">Jump to where the priors help most</button>
-            <button type="button" id="jump-worst" class="btn-jump">Jump to where they hurt most</button>
+          <div class="jump-row" role="group" aria-labelledby="jump-label">
+            <span class="seg-label" id="jump-label">Go to the step with the</span>
+            <button type="button" id="jump-best" class="btn-jump">largest gain</button>
+            <button type="button" id="jump-worst" class="btn-jump">largest loss</button>
           </div>
           <p class="score-line" id="score-line">&nbsp;</p>
         </div>
